@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9E1B32">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%239E1B32%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2210%22 fill=%22%23E2C88E%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <title>Book — Slot.</title>
+  <style>
+    .book { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); align-items: start; min-height: calc(100vh - 66px); }
+    .book__side { position: sticky; top: 66px; min-height: calc(100vh - 66px); background: var(--wine); color: var(--white); padding: 32px 28px; display: flex; flex-direction: column; gap: 22px; }
+    .book__side::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(226,200,142,.35); border-radius: 0; pointer-events: none; }
+    .book__side .eyebrow { color: var(--gold-light); }
+    .book__big { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 56px; line-height: 1; background: var(--gold-grad); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gold-sheen 6s linear infinite; }
+    .progress { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+    .progress li { display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: 14px; opacity: .55; transition: opacity .3s; }
+    .progress li b { width: 30px; height: 30px; border-radius: 0; display: grid; place-items: center; border: 1px solid var(--gold-light); font-size: 12px; font-weight: 500; flex: 0 0 auto; transition: background .3s, color .3s; }
+    .progress li.is-done, .progress li.is-current { opacity: 1; }
+    .progress li.is-current b { background: var(--gold-grad-soft); background-size: 250% 100%; animation: gold-sheen 6s linear infinite; color: #3A0710; border-color: #FFF4C8; }
+    .progress li.is-done b { background: transparent; color: var(--gold-light); }
+    .summary { margin-top: auto; background: var(--ivory); color: var(--ink); border-radius: 0; padding: 20px; display: grid; gap: 12px; position: relative; z-index: 1; }
+    .summary dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: 13px; }
+    .summary dt { color: var(--muted); } .summary dd { margin: 0; font-weight: 500; text-align: right; }
+    .summary__total { display: flex; justify-content: space-between; align-items: baseline; border-top: var(--line); padding-top: 12px; font-size: 13px; }
+    .summary__total b { font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--red); }
+    .book__main { padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: clamp(36px, 5vw, 52px); min-width: 0; }
+    .bstep { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 90px; transition: opacity .35s; }
+    .bstep.is-locked { opacity: .35; pointer-events: none; }
+    .bstep__head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: var(--line); }
+    .bstep__n { font-family: var(--font-display); font-style: italic; font-size: 30px; color: var(--gold); line-height: 1; }
+    .bstep__head h2 { font-size: clamp(22px, 2.2vw, 28px); }
+    .pick-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 1100px) { .pick-grid { grid-template-columns: 1fr; } }
+    .svc-row { display: grid; grid-template-columns: auto 1fr auto auto; gap: 16px; align-items: center; padding: 16px 14px; border: 0; border-bottom: var(--line); background: transparent; text-align: left; cursor: pointer; width: 100%; transition: background .25s, padding .25s; }
+    .svc-row:first-child { border-top: var(--line); }
+    .svc-row:hover { background: var(--white); padding-left: 20px; }
+    .svc-row.is-selected { background: var(--red-soft); }
+    .radio { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; }
+    .is-selected .radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+    .svc-row__price { font-family: var(--font-display); font-weight: 600; font-size: 19px; min-width: 100px; text-align: right; color: var(--red); }
+    @media (max-width: 640px) { .svc-row { grid-template-columns: auto 1fr; } .svc-row__price { text-align: left; } }
+    .done { min-height: calc(100vh - 66px); display: grid; place-items: center; padding: clamp(32px, 6vw, 72px) 18px; background: radial-gradient(ellipse at center, #FBF3E4 0%, var(--ivory) 70%); }
+    .done__card { width: 100%; max-width: 620px; background: var(--white); border: var(--line); border-radius: 0; box-shadow: 0 30px 70px rgba(42,34,36,.12); overflow: hidden; }
+    .done__top { background: var(--wine); color: var(--white); padding: 34px 30px 28px; text-align: center; display: grid; justify-items: center; gap: 12px; position: relative; }
+    .done__top::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(226,200,142,.45); border-radius: 0; pointer-events: none; }
+    .done__check { width: 56px; height: 56px; border-radius: 0; border: 1px solid var(--gold-light); color: var(--gold-light); display: grid; place-items: center; font-size: 24px; animation: pop .6s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes pop { from { transform: scale(.5); opacity: 0; } }
+    .done__code { font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 4vw, 40px); letter-spacing: .1em; background: var(--gold-grad); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: pop .7s cubic-bezier(.34,1.56,.64,1) .15s both; }
+    .done__body { padding: 28px 30px 30px; display: grid; gap: 20px; }
+    .done__body dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin: 0; font-size: 15px; }
+    .done__body dt { color: var(--muted); } .done__body dd { margin: 0; font-weight: 500; text-align: right; }
+    @media (max-width: 900px) { .book { grid-template-columns: 1fr; } .book__side { position: relative; top: 0; min-height: 0; } .book__big { display: none; } }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <nav class="nav" data-nav aria-label="Main navigation"></nav>
+  <main id="main">
+    <div class="book" id="book">
+      <aside class="book__side" aria-label="Your booking">
+        <div class="eyebrow">New booking</div>
+        <div class="book__big" id="side-big" aria-hidden="true">01</div>
+        <ol class="progress" id="progress">
+          <li data-p="1"><b>01</b>Master</li>
+          <li data-p="2"><b>02</b>Service</li>
+          <li data-p="3"><b>03</b>Date</li>
+          <li data-p="4"><b>04</b>Time</li>
+          <li data-p="5"><b>05</b>Confirmation</li>
+        </ol>
+        <div class="summary">
+          <div style="font-family:var(--font-display);font-weight:600;font-size:19px">Your booking</div>
+          <dl>
+            <dt>Master</dt><dd id="s-master">—</dd>
+            <dt>Service</dt><dd id="s-service">—</dd>
+            <dt>Date</dt><dd id="s-date">—</dd>
+            <dt>Time</dt><dd id="s-time">—</dd>
+          </dl>
+          <div class="summary__total"><span>Total</span><b id="s-price">—</b></div>
+        </div>
+      </aside>
+
+      <div class="book__main">
+        <section class="bstep" id="step1" aria-labelledby="h1">
+          <div class="bstep__head"><span class="bstep__n" aria-hidden="true">01</span><h2 id="h1">Choose your master</h2><span class="muted" id="filter-note"></span></div>
+          <div class="grid grid--3" id="masters"></div>
+        </section>
+
+        <section class="bstep is-locked" id="step2" aria-labelledby="h2">
+          <div class="bstep__head"><span class="bstep__n" aria-hidden="true">02</span><h2 id="h2">Choose a service</h2></div>
+          <div id="services"><p class="muted">Choose a master first.</p></div>
+        </section>
+
+        <section class="bstep is-locked" id="step3" aria-labelledby="h3">
+          <div class="bstep__head"><span class="bstep__n" aria-hidden="true">03 · 04</span><h2 id="h3">Date & time</h2></div>
+          <div class="pick-grid">
+            <div id="calendar"><p class="muted">Choose a service first.</p></div>
+            <div id="slots"></div>
+          </div>
+        </section>
+
+        <section class="bstep is-locked" id="step5" aria-labelledby="h5">
+          <div class="bstep__head"><span class="bstep__n" aria-hidden="true">05</span><h2 id="h5">Confirmation</h2></div>
+          <div class="card card--corner" style="display:grid;gap:16px">
+            <div id="confirm-text" class="muted">Choose a time to confirm your booking.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+              <button class="btn btn--red" type="button" id="confirm-btn" disabled>Confirm booking</button>
+              <span class="muted" id="login-note"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div id="done" hidden></div>
+  </main>
+  <footer class="footer" data-footer></footer>
+  <script type="module" src="/js/booking.js"></script>
+</body>
+</html>

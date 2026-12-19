@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9E1B32">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%239E1B32%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2210%22 fill=%22%23E2C88E%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <title>Slot. — Your time. Your choice.</title>
+  <meta name="description" content="Online booking with the salon’s masters: real-time availability, no overlaps, no double bookings.">
+  <style>
+    .hero { position: relative; overflow: hidden; background: var(--wine); color: var(--white); }
+    .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 85% 30%, rgba(241,217,142,.16), transparent 70%), radial-gradient(ellipse 50% 60% at 10% 90%, rgba(0,0,0,.25), transparent 70%); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold-grad); background-size: 250% 100%; animation: gold-sheen 7s linear infinite; }
+    .hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding-block: clamp(44px, 6vw, 76px); }
+    .hero__main { display: flex; flex-direction: column; gap: 20px; }
+    .hero .eyebrow { color: var(--gold-light); }
+    .hero__title { font-size: clamp(32px, 3.6vw, 46px); font-weight: 600; line-height: 1.1; color: #FFF8EC; }
+    .hero__title .line { display: block; overflow: hidden; padding-bottom: .08em; }
+    .hero__title .line > span { display: inline-block; animation: rise 1s var(--ease) both; animation-delay: var(--d); }
+    .hero__title em { font-family: var(--font-script); font-style: normal; font-weight: 400; font-size: 1.45em; line-height: 1.15; display: inline-block; padding: 0 .15em .08em 0; }
+    @keyframes rise { from { transform: translateY(105%); opacity: 0; } }
+    .hero__lead { font-size: 16px; max-width: 500px; margin: 0; color: rgba(255,248,236,.8); }
+    .hero__cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+    /* карточка справа: слоновая кость в рамке из сияющего золота */
+    .hero__side { --frame-bg: #FFFBF2; position: relative; color: var(--ink); border-radius: 0; padding: 30px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 30px 70px rgba(0,0,0,.35); overflow: hidden; }
+    .hero__side .eyebrow { color: var(--gold-text); }
+    .hero__clock { font-family: var(--font-display); font-weight: 600; font-size: clamp(48px, 5vw, 64px); line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
+    .hero__ring { position: absolute; right: -70px; top: -70px; width: 200px; height: 200px; border: 1px solid rgba(201,160,74,.45); border-radius: 50%; animation: turn 40s linear infinite; }
+    .hero__ring::before { content: ""; position: absolute; top: 50%; left: -4px; width: 7px; height: 7px; transform: rotate(45deg); background: var(--gold); }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    .hero__ticker { display: grid; gap: 10px; position: relative; font-size: 14px; color: var(--muted); }
+    .hero__ticker div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 8px; border-bottom: 1px dashed var(--hair); }
+    .hero__ticker div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .hero__ticker b { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--red); }
+    @media (max-width: 860px) { .hero__grid { grid-template-columns: 1fr; } }
+
+    .benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; }
+    .benefit { border: var(--line); border-radius: 0; background: var(--white); padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s; }
+    .benefit:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--gold-light); }
+    .benefit__n { font-family: var(--font-display); font-style: italic; font-size: 22px; color: var(--gold); }
+    .benefit h3 { font-size: 22px; }
+    .benefit p { margin: 0; font-size: 14px; }
+
+    .svc { display: flex; flex-direction: column; gap: 12px; text-decoration: none; min-height: 210px; }
+    .svc h3 { font-size: 22px; }
+    .svc__price { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin-top: auto; color: var(--red); }
+    .svc__meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .master { display: flex; flex-direction: column; gap: 12px; text-decoration: none; }
+    .master__top { display: flex; align-items: center; gap: 14px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px; }
+    .step { border: 1px solid rgba(226,200,142,.35); border-radius: 0; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px; transition: background .3s, border-color .3s; }
+    .step:hover { background: rgba(255,255,255,.06); border-color: var(--gold-light); }
+    .step__n { font-family: var(--font-display); font-style: italic; font-size: 28px; color: var(--gold-light); line-height: 1; }
+    .step h3 { font-size: 21px; }
+    .step p { margin: 0; font-size: 14px; opacity: .85; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0; }
+    .stat { padding: 18px 24px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid rgba(241,217,142,.3); text-align: center; }
+    .stat:last-child { border-right: 0; }
+    .stat__v { font-family: var(--font-display); font-weight: 600; font-size: clamp(40px, 4.5vw, 56px); line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat span:last-child { font-size: 13px; color: rgba(255,248,236,.75); letter-spacing: .04em; }
+    @media (max-width: 640px) { .stat { border-right: 0; border-bottom: 1px solid rgba(241,217,142,.3); } .stat:last-child { border-bottom: 0; } }
+    .cta-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .cta-band h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 500; }
+    .cta-band h2 em { font-family: var(--font-script); font-style: normal; font-weight: 400; font-size: 1.5em; padding: 0 .12em; }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <nav class="nav" data-nav aria-label="Main navigation"></nav>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__main">
+          <div class="eyebrow">Online booking with our masters</div>
+          <h1 class="hero__title">
+            <span class="line"><span style="--d:.1s">Your time.</span></span>
+            <span class="line"><span style="--d:.25s"><em class="gold-shine">Your choice.</em></span></span>
+          </h1>
+          <hr class="gold-rule" style="max-width:220px" aria-hidden="true">
+          <p class="hero__lead">Slot. shows each master’s true availability — based on their schedule, breaks and existing bookings. The time you choose is reserved for you: no calls, no double bookings.</p>
+          <div class="hero__cta">
+            <a class="btn btn--gold" href="/booking.html">Book now</a>
+            <a class="btn btn--outline-gold" href="#how">How it works</a>
+          </div>
+        </div>
+        <aside class="hero__side gold-frame" aria-label="Now at the salon">
+          <div class="hero__ring" aria-hidden="true"></div>
+          <div class="eyebrow">Now at the salon</div>
+          <div class="hero__clock" id="hero-clock" aria-hidden="true">--:--</div>
+          <div class="hero__ticker" id="hero-ticker">
+            <div><span>Masters</span><b data-hero="masters">—</b></div>
+            <div><span>Services</span><b data-hero="services">—</b></div>
+            <div><span>Booking open</span><b>60 days</b></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="benefits-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-num" aria-hidden="true">01</div>
+          <h2 class="section-title" id="benefits-title">Why Slot.</h2>
+          <p class="section-sub muted">Booking you can trust: your time will never slip away or be taken by someone else.</p>
+        </div>
+        <div class="benefits">
+          <div class="benefit reveal"><span class="benefit__n">/01</span><h3>Real availability</h3><p class="muted">Slots follow each master’s personal schedule, breaks and days off.</p></div>
+          <div class="benefit reveal" style="--d:.08s"><span class="benefit__n">/02</span><h3>Zero overlaps</h3><p class="muted">Two clients can never take the same time — the database guarantees it.</p></div>
+          <div class="benefit reveal" style="--d:.16s"><span class="benefit__n">/03</span><h3>Reschedule in two clicks</h3><p class="muted">Plans changed? Move your appointment to a free slot right from your account.</p></div>
+          <div class="benefit reveal" style="--d:.24s"><span class="benefit__n">/04</span><h3>History at hand</h3><p class="muted">Every visit, change and cancellation is kept in your account.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--grey" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-num" aria-hidden="true">02</div>
+          <h2 class="section-title" id="services-title">Popular services</h2>
+          <p class="section-sub muted">Price and duration up front. Choose a service to find your master.</p>
+        </div>
+        <div class="grid grid--3" id="services"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="masters-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-num" aria-hidden="true">03</div>
+          <h2 class="section-title" id="masters-title">Our masters</h2>
+          <p class="section-sub muted">Each has their own schedule. Choose a master to see only their free time.</p>
+        </div>
+        <div class="grid grid--4" id="masters"></div>
+      </div>
+    </section>
+
+    <section class="section section--red" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-num" aria-hidden="true">04</div>
+          <h2 class="section-title" id="how-title">How booking works</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><span class="step__n">01</span><div><h3>Master</h3><p>Rating, specialty and working days.</p></div></div>
+          <div class="step reveal"><span class="step__n">02</span><div><h3>Service</h3><p>Duration and price known in advance.</p></div></div>
+          <div class="step reveal"><span class="step__n">03</span><div><h3>Date</h3><p>The calendar shows days off and busy days at a glance.</p></div></div>
+          <div class="step reveal"><span class="step__n">04</span><div><h3>Time</h3><p>Only truly free slots that fit the service.</p></div></div>
+          <div class="step reveal"><span class="step__n">05</span><div><h3>Done</h3><p>Confirmation with a unique booking code.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ink" aria-labelledby="stats-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-num" aria-hidden="true">05</div>
+          <h2 class="section-title" id="stats-title">In numbers</h2>
+          <p class="section-sub" style="color:rgba(255,248,236,.75)">Counted live from the database.</p>
+        </div>
+        <div class="stats" id="stats">
+          <div class="stat reveal"><span class="stat__v gold-shine" data-stat="masters">0</span><span>active masters</span></div>
+          <div class="stat reveal" style="--d:.08s"><span class="stat__v gold-shine" data-stat="services">0</span><span>services offered</span></div>
+          <div class="stat reveal" style="--d:.16s"><span class="stat__v gold-shine" data-stat="clients">0</span><span>registered clients</span></div>
+          <div class="stat reveal" style="--d:.24s"><span class="stat__v gold-shine" data-stat="visits">0</span><span>completed visits</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--red">
+      <div class="container cta-band reveal">
+        <h2>Your perfect moment <em class="gold-shine">awaits</em></h2>
+        <a class="btn btn--gold" href="/booking.html">Choose a time</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-footer></footer>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

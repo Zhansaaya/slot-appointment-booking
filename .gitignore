@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.vscode/
+*.log
+.env
+
+# local screenshots (not part of the project)
+Claude outputs/

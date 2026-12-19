@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9E1B32">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%239E1B32%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2210%22 fill=%22%23E2C88E%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <title>My account — Slot.</title>
+  <style>
+    .acc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding: clamp(32px, 5vw, 52px) 0 24px; border-bottom: var(--line); }
+    .acc-title { font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; line-height: 1.15; }
+    .acc-title em { font-family: var(--font-script); font-style: normal; font-weight: 400; font-size: 1.45em; padding: 0 .12em; }
+    .acc-counters { display: flex; gap: 10px; flex-wrap: wrap; }
+    .counter { border: var(--line); border-radius: 0; padding: 12px 18px; min-width: 120px; background: var(--white); font-size: 13px; color: var(--muted); box-shadow: var(--shadow); }
+    .counter b { display: block; font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1.1; color: var(--ink); }
+    .counter--red { background: var(--wine); color: rgba(255,255,255,.85); border-color: var(--gold); }
+    .counter--red b { color: var(--gold-light); }
+    .acc-tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 18px 0; position: sticky; top: 66px; background: var(--ivory); z-index: 5; }
+    .acc-tab { min-height: 40px; padding: 0 16px; border-radius: 0; border: var(--line); background: var(--white); font-weight: 500; font-size: 14px; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+    .acc-tab:hover { border-color: var(--gold); }
+    .acc-tab[aria-selected="true"] { background: var(--red); color: var(--white); border-color: var(--red); }
+    .acc-tab span { font-size: 11px; margin-left: 4px; opacity: .7; }
+    .list { display: flex; flex-direction: column; gap: 16px; padding-bottom: 72px; }
+    .profile { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 20px; padding-bottom: 72px; }
+    .profile h2 { font-size: 26px; }
+    @media (max-width: 720px) { .acc-head { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <nav class="nav" data-nav aria-label="Main navigation"></nav>
+  <main id="main" class="container">
+    <header class="acc-head">
+      <div>
+        <div class="eyebrow" id="hello">My account</div>
+        <h1 class="acc-title">My <em class="gold-shine-dark">appointments</em></h1>
+      </div>
+      <div class="acc-counters">
+        <div class="counter counter--red"><b id="c-upcoming">—</b>upcoming</div>
+        <div class="counter"><b id="c-history">—</b>visits</div>
+        <div class="counter"><b id="c-cancelled">—</b>cancelled</div>
+      </div>
+    </header>
+
+    <div class="acc-tabs" role="tablist" aria-label="Account sections">
+      <button class="acc-tab" role="tab" type="button" data-tab="upcoming" aria-selected="true">Upcoming<span data-count="upcoming"></span></button>
+      <button class="acc-tab" role="tab" type="button" data-tab="history" aria-selected="false">Visit history<span data-count="history"></span></button>
+      <button class="acc-tab" role="tab" type="button" data-tab="cancelled" aria-selected="false">Cancelled<span data-count="cancelled"></span></button>
+      <button class="acc-tab" role="tab" type="button" data-tab="all" aria-selected="false">All<span data-count="all"></span></button>
+      <button class="acc-tab" role="tab" type="button" data-tab="profile" aria-selected="false">Profile</button>
+      <a class="btn btn--red btn--sm" href="/booking.html" style="margin-left:auto">+ New booking</a>
+    </div>
+
+    <section id="panel-list" class="list" role="tabpanel" aria-live="polite"></section>
+
+    <section id="panel-profile" class="profile" role="tabpanel" hidden>
+      <form class="card form" id="profile-form" novalidate>
+        <h2>Personal details</h2>
+        <div class="field"><label>Username</label><input class="input" id="p-username" disabled></div>
+        <div class="field"><label for="p-fullName">Full name</label><input class="input" id="p-fullName" name="fullName" autocomplete="name">
+          <div class="field-error" data-error-for="fullName"></div></div>
+        <div class="field"><label for="p-email">Email *</label><input class="input" id="p-email" name="email" type="email" autocomplete="email">
+          <div class="field-error" data-error-for="email"></div></div>
+        <div class="field"><label for="p-phone">Phone</label><input class="input" id="p-phone" name="phone" type="tel" autocomplete="tel">
+          <div class="field-error" data-error-for="phone"></div></div>
+        <p class="muted" style="margin:0;font-size:13px" id="p-since"></p>
+        <button class="btn btn--red" type="submit">Save</button>
+      </form>
+      <form class="card card--corner form" id="password-form" novalidate>
+        <h2>Change password</h2>
+        <div class="field"><label for="pw-current">Current password</label><input class="input" id="pw-current" name="currentPassword" type="password" autocomplete="current-password">
+          <div class="field-error" data-error-for="currentPassword"></div></div>
+        <div class="field"><label for="pw-new">New password (at least 8 characters)</label><input class="input" id="pw-new" name="newPassword" type="password" autocomplete="new-password">
+          <div class="field-error" data-error-for="newPassword"></div></div>
+        <div class="field"><label for="pw-repeat">Repeat new password</label><input class="input" id="pw-repeat" name="repeat" type="password" autocomplete="new-password">
+          <div class="field-error" data-error-for="repeat"></div></div>
+        <button class="btn" type="submit">Change password</button>
+      </form>
+    </section>
+  </main>
+  <footer class="footer" data-footer></footer>
+  <script type="module" src="/js/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9E1B32">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%239E1B32%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2210%22 fill=%22%23E2C88E%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <title>Sign in — Slot.</title>
+  <style>
+    .auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100vh - 66px); }
+    .auth__brand { background: var(--wine); color: var(--white); padding: clamp(32px, 5vw, 56px); display: flex; flex-direction: column; justify-content: space-between; gap: 36px; overflow: hidden; position: relative; }
+    .auth__brand::after { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(226,200,142,.4); border-radius: 0; pointer-events: none; }
+    .auth__brand .eyebrow { color: var(--gold-light); }
+    .auth__logo { font-family: var(--font-script); font-weight: 400; font-size: clamp(64px, 7vw, 92px); line-height: 1.1; color: #FFF8EC; padding-right: .1em; }
+    .auth__logo span { background: var(--gold-grad); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gold-sheen 6s linear infinite; }
+    .auth__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; font-size: 13px; position: relative; z-index: 1; }
+    .auth__facts div { border-top: 1px solid rgba(226,200,142,.5); padding-top: 12px; }
+    .auth__facts b { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; display: block; font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--gold-light); }
+    .auth__square { position: absolute; width: 150px; height: 150px; border: 1px solid rgba(226,200,142,.35); right: -40px; top: 80px; transform: rotate(45deg); animation: float 12s ease-in-out infinite; }
+    @keyframes float { 50% { transform: rotate(55deg) translateY(12px); } }
+    .auth__form { padding: clamp(32px, 5vw, 56px); display: flex; align-items: center; justify-content: center; }
+    .auth__box { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 20px; }
+    .auth__box h1 { font-family: var(--font-script); font-weight: 400; font-size: 48px; line-height: 1.15; color: var(--red); padding-right: .1em; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; border: var(--line); border-radius: 0; padding: 4px; background: var(--white); }
+    .tab { min-height: 42px; border: 0; border-radius: 0; background: transparent; font-weight: 500; cursor: pointer; transition: background .25s, color .25s; }
+    .tab[aria-selected="true"] { background: var(--red); color: var(--white); }
+    @media (max-width: 860px) { .auth { grid-template-columns: 1fr; } .auth__brand { min-height: 260px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" data-nav aria-label="Main navigation"></nav>
+  <main class="auth" id="main">
+    <section class="auth__brand" aria-hidden="true">
+      <div class="eyebrow">Appointment Booking</div>
+      <div class="auth__square"></div>
+      <div><div class="auth__logo">Slot<span>.</span></div>
+        <p style="font-family:var(--font-display);font-style:italic;font-size:clamp(19px,1.8vw,23px);line-height:1.3;max-width:420px;margin:18px 0 0">Booking with your master — no overlaps, no double bookings.</p></div>
+      <div class="auth__facts"><div><b>JWT</b>secure sign-in</div><div><b>BCrypt</b>passwords never stored</div><div><b>0</b>overlaps</div></div>
+    </section>
+    <section class="auth__form">
+      <div class="auth__box">
+        <div class="tabs" role="tablist" aria-label="Sign in or register">
+          <button class="tab" type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">Sign in</button>
+          <button class="tab" type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="form-register">Register</button>
+        </div>
+
+        <form class="form" id="form-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <h1>Welcome back<span class="gold">.</span></h1>
+          <div class="field"><label for="l-login">Username or email</label>
+            <input class="input" id="l-login" name="login" autocomplete="username" required>
+            <div class="field-error" data-error-for="login"></div></div>
+          <div class="field"><label for="l-password">Password</label>
+            <input class="input" id="l-password" name="password" type="password" autocomplete="current-password" required>
+            <div class="field-error" data-error-for="password"></div></div>
+          <button class="btn btn--red btn--block" type="submit">Sign in</button>
+        </form>
+
+        <form class="form" id="form-register" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+          <h1>Create account<span class="gold">.</span></h1>
+          <div class="form-row">
+            <div class="field"><label for="r-username">Username *</label>
+              <input class="input" id="r-username" name="username" autocomplete="username" required>
+              <div class="field-error" data-error-for="username"></div></div>
+            <div class="field"><label for="r-fullName">Full name</label>
+              <input class="input" id="r-fullName" name="fullName" autocomplete="name">
+              <div class="field-error" data-error-for="fullName"></div></div>
+          </div>
+          <div class="field"><label for="r-email">Email *</label>
+            <input class="input" id="r-email" name="email" type="email" autocomplete="email" required>
+            <div class="field-error" data-error-for="email"></div></div>
+          <div class="field"><label for="r-phone">Phone</label>
+            <input class="input" id="r-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 ...">
+            <div class="field-error" data-error-for="phone"></div></div>
+          <div class="field"><label for="r-password">Password * (at least 8 characters)</label>
+            <input class="input" id="r-password" name="password" type="password" autocomplete="new-password" required>
+            <div class="field-error" data-error-for="password"></div></div>
+          <p class="muted" style="margin:0;font-size:13px">Your password is stored only as a BCrypt hash. New accounts get the USER role.</p>
+          <button class="btn btn--red btn--block" type="submit">Create account</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

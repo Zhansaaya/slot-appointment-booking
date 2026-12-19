@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9E1B32">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%239E1B32%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2210%22 fill=%22%23E2C88E%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <title>Admin — Slot.</title>
+  <style>
+    .adm { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - 66px); }
+    .adm__side { background: var(--wine-deep); color: var(--white); padding: 26px 16px; display: flex; flex-direction: column; gap: 2px; position: sticky; top: 66px; height: calc(100vh - 66px); overflow: auto; border-right: 3px solid transparent; border-image: var(--gold-grad) 1; }
+    .adm__side .eyebrow { padding: 0 12px 14px; color: var(--gold-light); }
+    .adm__tab { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 0; background: transparent; color: rgba(255,255,255,.85); font-weight: 500; font-size: 14px; text-align: left; cursor: pointer; transition: background .25s, padding .25s, color .25s; }
+    .adm__tab b { font-family: var(--font-display); font-style: italic; font-size: 15px; font-weight: 500; color: var(--gold-light); opacity: .7; width: 22px; }
+    .adm__tab:hover { background: rgba(255,255,255,.06); padding-left: 16px; color: var(--white); }
+    .adm__tab[aria-selected="true"] { background: var(--red); color: var(--white); }
+    .adm__tab[aria-selected="true"] b { opacity: 1; }
+    .adm__main { padding: clamp(20px, 3vw, 36px); min-width: 0; }
+    .adm__title { font-size: clamp(28px, 3vw, 38px); font-weight: 600; margin-bottom: 22px; padding-bottom: 14px; border-bottom: var(--line); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .adm__title .red { color: var(--gold); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi { border: var(--line); border-radius: 0; padding: 16px 18px; display: grid; gap: 4px; background: var(--white); box-shadow: var(--shadow); font-size: 13px; color: var(--muted); }
+    .kpi b { font-family: var(--font-display); font-weight: 600; font-size: 34px; line-height: 1.05; color: var(--ink); }
+    .kpi--red { background: var(--wine); color: rgba(255,255,255,.85); border-color: var(--gold); }
+    .kpi--red b { color: var(--gold-light); }
+    .kpi--ink { background: var(--wine-deep); color: rgba(255,255,255,.8); }
+    .kpi--ink b { color: var(--white); }
+    .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; margin-bottom: 20px; }
+    .panels h2, .adm__main section > h2 { font-size: 22px !important; }
+    .rowbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; margin-bottom: 14px; font-size: 14px; }
+    .rowbar .bar { grid-column: 1 / -1; }
+    .week { display: grid; gap: 8px; }
+    .week__row { display: grid; grid-template-columns: 170px repeat(4, minmax(0, 1fr)); gap: 10px; align-items: center; padding: 8px 14px; border: var(--line); border-radius: 0; background: var(--white); }
+    .week__row.is-off { background: var(--grey); }
+    .week__row.is-off .input { opacity: .4; }
+    @media (max-width: 760px) { .week__row { grid-template-columns: 1fr 1fr; } .week__row .check { grid-column: 1 / -1; } }
+    @media (max-width: 900px) { .adm { grid-template-columns: 1fr; } .adm__side { position: static; height: auto; flex-direction: row; overflow-x: auto; padding: 8px; border-right: 0; } .adm__side .eyebrow { display: none; } .adm__tab { white-space: nowrap; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" data-nav aria-label="Main navigation"></nav>
+  <div class="adm">
+    <aside class="adm__side" role="tablist" aria-label="Admin sections">
+      <div class="eyebrow">Admin panel</div>
+      <button class="adm__tab" role="tab" type="button" data-section="dashboard" aria-selected="true"><b>01</b>Dashboard</button>
+      <button class="adm__tab" role="tab" type="button" data-section="appointments" aria-selected="false"><b>02</b>Bookings</button>
+      <button class="adm__tab" role="tab" type="button" data-section="masters" aria-selected="false"><b>03</b>Masters</button>
+      <button class="adm__tab" role="tab" type="button" data-section="schedule" aria-selected="false"><b>04</b>Schedule</button>
+      <button class="adm__tab" role="tab" type="button" data-section="services" aria-selected="false"><b>05</b>Services</button>
+      <button class="adm__tab" role="tab" type="button" data-section="users" aria-selected="false"><b>06</b>Users</button>
+    </aside>
+    <main class="adm__main" id="main" role="tabpanel" aria-live="polite"></main>
+  </div>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
